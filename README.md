@@ -18,7 +18,7 @@ Custom SoundFont loading (.sf2 / .sf3)
 Settings are saved automatically
 Run from source
 
-Requirements: Windows, Python 3.10+ and FluidSynth.
+
 
 Extract the FluidSynth DLLs to C:\tools\fluidsynth\bin (or a fluidsynth folder next to pinkiano.py).
 Put a General MIDI SoundFont at soundfonts/default.sf3.
