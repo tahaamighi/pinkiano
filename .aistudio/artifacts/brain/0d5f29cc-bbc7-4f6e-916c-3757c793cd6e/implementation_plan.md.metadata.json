@@ -1,0 +1,6 @@
+{
+  "summary": "Architecture and remediation plan for rewriting Pinkiano's Windows build and launch scripts, unifying icon generation/embedding, fixing PyInstaller FluidSynth and MIDI packaging, and ensuring consistent audio/MIDI behavior across run.bat, Single-EXE, and Portable builds.",
+  "updatedAt": "2026-12-10T09:46:11.256849226Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

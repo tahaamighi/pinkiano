@@ -1,0 +1,39 @@
+# Dependencies
+/node_modules/
+
+# Build output
+/build/
+/dist/
+/coverage/
+
+# Python environments and generated files
+/.venv/
+/venv/
+/env/
+/ENV/
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+
+# Local configuration and runtime data
+.env*
+!.env.example
+/data/settings.json
+/data/*.tmp
+/.vscode/settings.json
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

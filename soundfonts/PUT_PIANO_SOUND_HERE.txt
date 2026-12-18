@@ -1,0 +1,3 @@
+Copy your piano sound file here and name it default.sf3
+(from the installed OpenPiano: ...\OpenPiano\soundfonts\default.sf3)
+Or change SOUNDFONT at the top of piano_lite.py.

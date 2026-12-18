@@ -1,0 +1,6 @@
+{
+  "name": "FL Roll Studio",
+  "description": "Interactive FL Studio-style Piano Roll workstation with Web Audio synthesizer, multi-note editing, velocity editor, and MIDI import/export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
