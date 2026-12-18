@@ -4,17 +4,7 @@ Pinkiano is a Windows desktop piano application built with Python, PySide6, and
 FluidSynth. The desktop entry point is `pinkiano.py`; the separate Vite/React
 piano-roll prototype in `src/` is not the packaged application.
 
-## Run and build
 
-- Install Python 3.10 or newer and the packages in `requirements.txt`.
-- Run `run.bat` (or launch `pinkiano.py` directly).
-- Run `build.bat` to build the standard or portable Windows package.
-
-Run the test suite with:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
-```
 
 ## Live chord display
 
