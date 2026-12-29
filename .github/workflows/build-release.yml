@@ -40,7 +40,7 @@ jobs:
       - name: Build standalone EXE
         shell: pwsh
         run: |
-          $args = @(
+          $pyArgs = @(
             "--noconfirm", "--clean", "--windowed", "--onefile",
             "--name", "Pinkiano",
             "--add-data", "app/core/default_settings.json;app/core",
@@ -54,12 +54,12 @@ jobs:
             "--hidden-import", "app.theory",
             "--collect-submodules", "app"
           )
-          if (Test-Path "icon.ico") { $args += @("--icon", "icon.ico", "--add-data", "icon.ico;.") }
-          if (Test-Path "icon.png") { $args += @("--add-data", "icon.png;.") }
-          if (Test-Path "soundfonts") { $args += @("--add-data", "soundfonts;soundfonts") }
-          if (Test-Path "SoundFonts") { $args += @("--add-data", "SoundFonts;SoundFonts") }
-          if (Test-Path "fluidsynth") { $args += @("--add-binary", "fluidsynth/*.dll;fluidsynth") }
-          $args += "pinkiano.py"
+          if (Test-Path "icon.ico") { $pyArgs += @("--icon", "icon.ico", "--add-data", "icon.ico;.") }
+          if (Test-Path "icon.png") { $pyArgs += @("--add-data", "icon.png;.") }
+          if (Test-Path "soundfonts") { $pyArgs += @("--add-data", "soundfonts;soundfonts") }
+          if (Test-Path "SoundFonts") { $pyArgs += @("--add-data", "SoundFonts;SoundFonts") }
+          if (Test-Path "fluidsynth") { $pyArgs += @("--add-binary", "fluidsynth/*.dll;fluidsynth") }
+          $pyArgs += "pinkiano.py"
           python -m PyInstaller @args
           if ($LASTEXITCODE -ne 0) { throw "Standalone EXE build failed" }
           if (!(Test-Path "dist/Pinkiano.exe")) { throw "dist/Pinkiano.exe was not created" }
@@ -67,7 +67,7 @@ jobs:
       - name: Build portable folder
         shell: pwsh
         run: |
-          $args = @(
+          $pyArgs = @(
             "--noconfirm", "--clean", "--windowed", "--onedir",
             "--name", "Pinkiano-Portable",
             "--add-data", "app/core/default_settings.json;app/core",
@@ -81,12 +81,12 @@ jobs:
             "--hidden-import", "app.theory",
             "--collect-submodules", "app"
           )
-          if (Test-Path "icon.ico") { $args += @("--icon", "icon.ico", "--add-data", "icon.ico;.") }
-          if (Test-Path "icon.png") { $args += @("--add-data", "icon.png;.") }
-          if (Test-Path "soundfonts") { $args += @("--add-data", "soundfonts;soundfonts") }
-          if (Test-Path "SoundFonts") { $args += @("--add-data", "SoundFonts;SoundFonts") }
-          if (Test-Path "fluidsynth") { $args += @("--add-binary", "fluidsynth/*.dll;fluidsynth") }
-          $args += "pinkiano.py"
+          if (Test-Path "icon.ico") { $pyArgs += @("--icon", "icon.ico", "--add-data", "icon.ico;.") }
+          if (Test-Path "icon.png") { $pyArgs += @("--add-data", "icon.png;.") }
+          if (Test-Path "soundfonts") { $pyArgs += @("--add-data", "soundfonts;soundfonts") }
+          if (Test-Path "SoundFonts") { $pyArgs += @("--add-data", "SoundFonts;SoundFonts") }
+          if (Test-Path "fluidsynth") { $pyArgs += @("--add-binary", "fluidsynth/*.dll;fluidsynth") }
+          $pyArgs += "pinkiano.py"
           python -m PyInstaller @args
           if ($LASTEXITCODE -ne 0) { throw "Portable build failed" }
           $portable = "dist/Pinkiano-Portable"
