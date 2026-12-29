@@ -101,6 +101,7 @@ jobs:
           name: Pinkiano-Windows-x64
           path: |
             dist/Pinkiano.exe
+            dist/Pinkiano-Portable/Pinkiano-Portable.exe
             dist/Pinkiano-Portable-Windows-x64.zip
           if-no-files-found: error
           retention-days: 30
@@ -112,4 +113,5 @@ jobs:
           generate_release_notes: true
           files: |
             dist/Pinkiano.exe
+            dist/Pinkiano-Portable/Pinkiano-Portable.exe
             dist/Pinkiano-Portable-Windows-x64.zip
