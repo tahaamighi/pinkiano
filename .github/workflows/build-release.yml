@@ -1,0 +1,115 @@
+name: Build and Release Pinkiano
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows x64
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Prepare application icon
+        shell: pwsh
+        run: |
+          if (Test-Path "icon.png") {
+            python -m app.core.icon_util "icon.png" "icon.ico"
+            if ($LASTEXITCODE -ne 0) { throw "Icon conversion failed" }
+          }
+
+      - name: Build standalone EXE
+        shell: pwsh
+        run: |
+          $args = @(
+            "--noconfirm", "--clean", "--windowed", "--onefile",
+            "--name", "Pinkiano",
+            "--add-data", "app/core/default_settings.json;app/core",
+            "--add-data", "app/ui/main_window.compiled;app/ui",
+            "--hidden-import", "fluidsynth",
+            "--collect-all", "fluidsynth",
+            "--hidden-import", "ctypes",
+            "--hidden-import", "ctypes.util",
+            "--hidden-import", "ctypes.wintypes",
+            "--hidden-import", "app.beta_lab",
+            "--hidden-import", "app.theory",
+            "--collect-submodules", "app"
+          )
+          if (Test-Path "icon.ico") { $args += @("--icon", "icon.ico", "--add-data", "icon.ico;.") }
+          if (Test-Path "icon.png") { $args += @("--add-data", "icon.png;.") }
+          if (Test-Path "soundfonts") { $args += @("--add-data", "soundfonts;soundfonts") }
+          if (Test-Path "SoundFonts") { $args += @("--add-data", "SoundFonts;SoundFonts") }
+          if (Test-Path "fluidsynth") { $args += @("--add-binary", "fluidsynth/*.dll;fluidsynth") }
+          $args += "pinkiano.py"
+          python -m PyInstaller @args
+          if ($LASTEXITCODE -ne 0) { throw "Standalone EXE build failed" }
+          if (!(Test-Path "dist/Pinkiano.exe")) { throw "dist/Pinkiano.exe was not created" }
+
+      - name: Build portable folder
+        shell: pwsh
+        run: |
+          $args = @(
+            "--noconfirm", "--clean", "--windowed", "--onedir",
+            "--name", "Pinkiano-Portable",
+            "--add-data", "app/core/default_settings.json;app/core",
+            "--add-data", "app/ui/main_window.compiled;app/ui",
+            "--hidden-import", "fluidsynth",
+            "--collect-all", "fluidsynth",
+            "--hidden-import", "ctypes",
+            "--hidden-import", "ctypes.util",
+            "--hidden-import", "ctypes.wintypes",
+            "--hidden-import", "app.beta_lab",
+            "--hidden-import", "app.theory",
+            "--collect-submodules", "app"
+          )
+          if (Test-Path "icon.ico") { $args += @("--icon", "icon.ico", "--add-data", "icon.ico;.") }
+          if (Test-Path "icon.png") { $args += @("--add-data", "icon.png;.") }
+          if (Test-Path "soundfonts") { $args += @("--add-data", "soundfonts;soundfonts") }
+          if (Test-Path "SoundFonts") { $args += @("--add-data", "SoundFonts;SoundFonts") }
+          if (Test-Path "fluidsynth") { $args += @("--add-binary", "fluidsynth/*.dll;fluidsynth") }
+          $args += "pinkiano.py"
+          python -m PyInstaller @args
+          if ($LASTEXITCODE -ne 0) { throw "Portable build failed" }
+          $portable = "dist/Pinkiano-Portable"
+          if (!(Test-Path "$portable/Pinkiano-Portable.exe")) { throw "Portable EXE was not created" }
+          New-Item -ItemType Directory -Force "$portable/data" | Out-Null
+          New-Item -ItemType File -Force "$portable/portable.flag" | Out-Null
+          Compress-Archive -Path "$portable/*" -DestinationPath "dist/Pinkiano-Portable-Windows-x64.zip" -Force
+
+      - name: Publish build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pinkiano-Windows-x64
+          path: |
+            dist/Pinkiano.exe
+            dist/Pinkiano-Portable-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/Pinkiano.exe
+            dist/Pinkiano-Portable-Windows-x64.zip
