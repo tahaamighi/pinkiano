@@ -60,7 +60,7 @@ jobs:
           if (Test-Path "SoundFonts") { $pyArgs += @("--add-data", "SoundFonts;SoundFonts") }
           if (Test-Path "fluidsynth") { $pyArgs += @("--add-binary", "fluidsynth/*.dll;fluidsynth") }
           $pyArgs += "pinkiano.py"
-          python -m PyInstaller @args
+          python -m PyInstaller @pyArgs
           if ($LASTEXITCODE -ne 0) { throw "Standalone EXE build failed" }
           if (!(Test-Path "dist/Pinkiano.exe")) { throw "dist/Pinkiano.exe was not created" }
 
@@ -87,7 +87,7 @@ jobs:
           if (Test-Path "SoundFonts") { $pyArgs += @("--add-data", "SoundFonts;SoundFonts") }
           if (Test-Path "fluidsynth") { $pyArgs += @("--add-binary", "fluidsynth/*.dll;fluidsynth") }
           $pyArgs += "pinkiano.py"
-          python -m PyInstaller @args
+          python -m PyInstaller @pyArgs
           if ($LASTEXITCODE -ne 0) { throw "Portable build failed" }
           $portable = "dist/Pinkiano-Portable"
           if (!(Test-Path "$portable/Pinkiano-Portable.exe")) { throw "Portable EXE was not created" }
